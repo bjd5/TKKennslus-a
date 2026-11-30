@@ -42,7 +42,7 @@
 
   /* ---------- Reglur ---------- */
   function passed(n) { var c = S.ch[String(n)]; return !!(c && c.best !== null && c.best >= PASS); }
-  function unlocked(n) { return S.unlockAll || n === 1 || passed(n - 1); }
+  function unlocked(n) { return true; } /* allir kaflar eru alltaf opnir; kaflaprófið þarf ekki að nást til að halda áfram */
   function testReady(n) { var c = ch(n); return S.unlockAll || (c.read && c.practice >= GOAL && c.widget); }
   function allPassed() { for (var i = 0; i < CH.length; i++) if (!passed(CH[i].n)) return false; return CH.length > 0; }
   function finalOpen() { return S.unlockAll || allPassed(); }
