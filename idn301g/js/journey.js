@@ -43,7 +43,7 @@
   /* ---------- Reglur ---------- */
   function passed(n) { var c = S.ch[String(n)]; return !!(c && c.best !== null && c.best >= PASS); }
   function unlocked(n) { return true; } /* allir kaflar eru alltaf opnir; kaflaprófið þarf ekki að nást til að halda áfram */
-  function testReady(n) { var c = ch(n); return S.unlockAll || (c.read && c.practice >= GOAL && c.widget); }
+  function testReady(n) { return true; } /* kaflaprófin eru alltaf opin */
   function allPassed() { for (var i = 0; i < CH.length; i++) if (!passed(CH[i].n)) return false; return CH.length > 0; }
   function finalOpen() { return S.unlockAll || allPassed(); }
   function archiveOpen() { return S.unlockAll || !!S.final.passed; }
