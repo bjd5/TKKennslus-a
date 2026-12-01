@@ -13,6 +13,7 @@ Flashcards eru í js/cards/*.js. Lásar, stig og einkunnir eru í js/journey.js;
 kaflarnir og textinn sem er bundinn áfanganum eru skrifaðir í js/chapters.js héðan.
 Valfrjálst: lína í byrjun src-skrár  <!--scripts: js/a.js js/b.js -->  bætir við skriftum.
 """
+import hashlib
 import json
 import re
 import sys
@@ -110,6 +111,12 @@ PAGE_SCRIPTS = {
 }
 
 # Röð skrifta: grunnsöfn fyrst, svo ferðalagsvélin, svo síðusértækar skriftur
+def ver(path):
+    """Stutt hakkatala úr innihaldi skriftunnar svo vafrinn sæki nýja útgáfu þegar hún breytist."""
+    f = ROOT / path
+    return hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else "0"
+
+
 SCRIPT_ORDER = BANK + ["js/cards/"] + ["js/qui.js", "js/examgen.js", "js/chapters.js", "js/journey.js"]
 
 TEMPLATE = """<!doctype html>
@@ -311,7 +318,7 @@ def main():
             content=content,
             pager=pager_html(idx),
             pageclass="page wide" if wide else "page",
-            scripts="\n".join(f'<script src="{s}"></script>' for s in scripts),
+            scripts="\n".join(f'<script src="{s}?v={ver(s)}"></script>' for s in scripts),
         )
         (ROOT / f"{name}.html").write_text(page, encoding="utf-8")
         print("skrifaði", f"{name}.html")
