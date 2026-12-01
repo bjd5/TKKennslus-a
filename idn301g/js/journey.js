@@ -45,8 +45,8 @@
   function unlocked(n) { return true; } /* allir kaflar eru alltaf opnir; kaflaprófið þarf ekki að nást til að halda áfram */
   function testReady(n) { return true; } /* kaflaprófin eru alltaf opin */
   function allPassed() { for (var i = 0; i < CH.length; i++) if (!passed(CH[i].n)) return false; return CH.length > 0; }
-  function finalOpen() { return S.unlockAll || allPassed(); }
-  function archiveOpen() { return S.unlockAll || !!S.final.passed; }
+  function finalOpen() { return true; } /* lokaprófið er alltaf opið */
+  function archiveOpen() { return true; } /* lokaupprifjun alltaf opin */
   function gateOpen(g) {
     if (g === "final") return finalOpen();
     if (g === "archive") return archiveOpen();
