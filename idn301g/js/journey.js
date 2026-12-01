@@ -500,6 +500,31 @@
       exam.questions.forEach(function (q, qi) {
         if (typeof q.setup === "function") { try { q.setup(root.querySelector('[data-q="' + qi + '"]')); } catch (e) { if (window.console) console.error(e); } }
       });
+      /* Strax-svar: valspurningar (mc, rétt/rangt) eru yfirfarnar um leið og svarað er, aðrar með hnappnum „Athuga svar“. */
+      var graded = {}, partById = {};
+      exam.questions.forEach(function (q, qi) { q.parts.forEach(function (p, pi) { partById[uid + "-" + qi + "-" + pi] = p; }); });
+      function checkNow(box) {
+        var id = box.getAttribute("data-pid");
+        if (!id || id in graded || !partById[id]) return;
+        graded[id] = gradePart(root, id, partById[id]);
+        var btn = box.querySelector(".tcheck"); if (btn) btn.remove();
+        var d = box.querySelector("details.tsol"); if (d) d.open = true;
+      }
+      root.querySelectorAll(".tpart").forEach(function (box) {
+        if (box.classList.contains("kind-mc") || box.classList.contains("kind-tf")) return;
+        var fb = box.querySelector(".tfb");
+        if (fb) fb.insertAdjacentHTML("beforebegin", '<p class="tcheck"><button type="button" class="btn ghost" data-check>Athuga svar</button></p>');
+      });
+      root.addEventListener("change", function (e) {
+        var box = e.target.closest && e.target.closest(".tpart");
+        if (box && e.target.type === "radio" && (box.classList.contains("kind-mc") || box.classList.contains("kind-tf"))) checkNow(box);
+      });
+      root.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest("[data-check]");
+        if (!b) return;
+        var box = b.closest(".tpart");
+        if (box) checkNow(box);
+      });
       var clock = root.querySelector(".exam-clock"), limit = (C.finalMinutes || 180) * 60;
       var tick = function () {
         var el = Math.floor((Date.now() - t0) / 1000), left = Math.max(0, limit - el);
@@ -519,7 +544,7 @@
         var pts = 0, tot = 0;
         exam.questions.forEach(function (q, qi) {
           var r = 0;
-          q.parts.forEach(function (p, pi) { if (gradePart(root, uid + "-" + qi + "-" + pi, p)) r++; });
+          q.parts.forEach(function (p, pi) { var id = uid + "-" + qi + "-" + pi; if (id in graded ? graded[id] : gradePart(root, id, p)) r++; });
           var got = r;
           pts += got; tot += q.parts.length;
           root.querySelector('[data-q="' + qi + '"] .q-score').textContent = r + " / " + q.parts.length;
