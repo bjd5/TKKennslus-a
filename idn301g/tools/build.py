@@ -320,6 +320,7 @@ def main():
             pageclass="page wide" if wide else "page",
             scripts="\n".join(f'<script src="{s}?v={ver(s)}"></script>' for s in scripts),
         )
+        page = page.replace('href="css/style.css"', f'href="css/style.css?v={ver("css/style.css")}"')
         (ROOT / f"{name}.html").write_text(page, encoding="utf-8")
         print("skrifaði", f"{name}.html")
 
