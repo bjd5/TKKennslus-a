@@ -171,22 +171,9 @@
     return n;
   };
   E.eqDone = function (ch) { return E.eqLearned(ch) >= ch.eqs.length; };
-  E.chOpen = function (i) {
-    var s = E.load();
-    if (s.open || i === 0) return true;
-    return E.cs(E.chapters[i - 1].id).passed;
-  };
-  E.stepOpen = function (ch, step) {
-    var s = E.load();
-    if (s.open) return true;
-    if (step === "aefa") return true;
-    if (step === "jofnur") return E.practiceDone(ch);
-    if (step === "prof") return E.practiceDone(ch) && E.eqDone(ch);
-    return false;
-  };
-  E.finalOpen = function () {
-    var s = E.load();
-    return s.open || E.chapters.every(function (c) { return E.cs(c.id).passed; });
-  };
+  // Allt er alltaf opið: kaflar, skrefin þrjú og lokaprófið.
+  E.chOpen = function () { return true; };
+  E.stepOpen = function () { return true; };
+  E.finalOpen = function () { return true; };
   E.grade = function (right, total) { return total ? Math.round(20 * right / total) / 2 : 0; };
 })(typeof window !== "undefined" ? window : globalThis);
