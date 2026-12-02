@@ -31,11 +31,11 @@
     var h = '<section class="hero">' +
       '<p class="kicker">EÐL102G · Eðlisfræði 1V</p>' +
       '<h1>Leiðin að lokaprófinu</h1>' +
-      '<p class="lede">Aflfræði, stöðufræði, straumfræði, sveiflur og bylgjur í ' + E.chapters.length + ' köflum, í sömu röð og kennslubókin (OpenStax University Physics). Í hverjum kafla leysir þú fyrst æfingadæmi, lærir svo jöfnurnar og tekur loks kaflapróf. Með einkunn ' + E.PASS + ' eða hærra opnast næsti kafli, og í lokin bíður lokapróf á sama sniði og gömlu prófin.</p>' +
+      '<p class="lede">Aflfræði, stöðufræði, straumfræði, sveiflur og bylgjur í ' + E.chapters.length + ' köflum, í sömu röð og kennslubókin (OpenStax University Physics). Í hverjum kafla leysir þú fyrst æfingadæmi, lærir svo jöfnurnar og tekur loks kaflapróf. Allir kaflar og lokaprófið eru opin, svo þú getur farið í hvaða röð sem er. Lokaprófið er á sama sniði og gömlu prófin.</p>' +
       '<div class="how">' +
       '<div><b>1</b><span><strong>Æfingadæmi.</strong> Reiknaðu ' + E.PRACTICE + ' dæmi. Vísbendingin sýnir jöfnurnar og lausnin er sýnd skref fyrir skref.</span></div>' +
       '<div><b>2</b><span><strong>Jöfnurnar.</strong> Spjöld með hverri jöfnu og hvað táknin þýða, og þjálfun þar til þú kannt þær.</span></div>' +
-      '<div><b>3</b><span><strong>Kaflapróf.</strong> Ný dæmi án vísbendinga og spurningar um jöfnurnar. ' + E.PASS + ' opnar næsta kafla.</span></div>' +
+      '<div><b>3</b><span><strong>Kaflapróf.</strong> Ný dæmi án vísbendinga og spurningar um jöfnurnar. Einkunn ' + E.PASS + ' eða hærri telst staðið.</span></div>' +
       '</div>' +
       '<div class="meter" role="img" aria-label="' + passed + ' af ' + E.chapters.length + ' köflum lokið"><span style="width:' + (100 * passed / E.chapters.length) + '%"></span></div>' +
       '<p class="meter-l">' + passed + ' af ' + E.chapters.length + ' köflum lokið' + (s.final.best != null ? ' · lokapróf: ' + gradeStr(s.final.best) : '') + '</p>' +
@@ -58,9 +58,8 @@
     h += '<section class="tools">' +
       '<a class="btn" href="#/synisprof">Sample questions frá kennaranum</a>' +
       '<a class="btn ghost" href="#/formulur">Formúlublað</a>' +
-      '<button type="button" class="btn ghost" data-act="open-all">' + (s.open ? "Læsa köflunum aftur" : "Opna alla kafla") + '</button>' +
       '<button type="button" class="btn ghost" data-act="reset">Byrja upp á nýtt</button>' +
-      '<p class="small">Framvindan er geymd í þessum vafra. „Opna alla kafla“ er yfirferðarhamur sem sleppir lásunum. Efnið er unnið upp úr fyrirlestrum, vinnustofum, vikuprófum, gömlum lokaprófum og jöfnublaði námskeiðsins; tölurnar í dæmunum eru nýjar í hvert skipti.</p>' +
+      '<p class="small">Framvindan er geymd í þessum vafra. Efnið er unnið upp úr fyrirlestrum, vinnustofum, vikuprófum, gömlum lokaprófum og jöfnublaði námskeiðsins; tölurnar í dæmunum eru nýjar í hvert skipti.</p>' +
       '</section>';
     app.innerHTML = h;
     document.title = "Eðlisfræði 1V · Leiðin að lokaprófinu";
@@ -309,7 +308,7 @@
   function testIntro(ch) {
     var cs = E.cs(ch.id);
     return '<div class="intro-card"><h2>Kaflapróf</h2>' +
-      '<p>' + ch.problems.length + ' reiknidæmi með nýjum tölum og 3 spurningar um jöfnurnar. Engar vísbendingar fyrr en þú skilar, þá sérðu lausnirnar. Hver liður gildir jafnt. Einkunn <b>' + E.PASS + '</b> eða hærri opnar næsta kafla.</p>' +
+      '<p>' + ch.problems.length + ' reiknidæmi með nýjum tölum og 3 spurningar um jöfnurnar. Engar vísbendingar fyrr en þú skilar, þá sérðu lausnirnar. Hver liður gildir jafnt. Einkunn <b>' + E.PASS + '</b> eða hærri telst staðið.</p>' +
       (cs.best != null ? '<p>Besta einkunn hingað til: <b>' + gradeStr(cs.best) + '</b>' + (cs.passed ? ' ✓' : '') + '</p>' : '') +
       '<button type="button" class="btn" data-act="test-start">Byrja prófið</button></div>';
   }
