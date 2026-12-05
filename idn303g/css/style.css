@@ -515,3 +515,21 @@ a.fm-card:hover { border-color: var(--mag); }
 @keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
 @media (prefers-reduced-motion: reduce) { .cel-card, .toast { animation: none; } }
 @media print { .toasts, .celebrate, .stepper, .step-next, .side-xp { display: none !important; } }
+
+/* Skýrari rétt/rangt: sterkari grænn og rauður, þykkari rammi og tákn (✓/✗) svo munurinn sjáist líka án lita */
+:root { --fb-good-bg: #c9efd8; --fb-bad-bg: #f9cfcb; --fb-good: #12713f; --fb-bad: #b3150c; }
+:root[data-theme="dark"] { --fb-good-bg: #1c4d36; --fb-bad-bg: #5a2420; --fb-good: #6fe0a6; --fb-bad: #ff8f86; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fb-good-bg: #1c4d36; --fb-bad-bg: #5a2420; --fb-good: #6fe0a6; --fb-bad: #ff8f86; } }
+.opt.right, .topt.right { border: 2px solid var(--fb-good); background: var(--fb-good-bg); }
+.opt.wrong, .topt.wrong { border: 2px solid var(--fb-bad); background: var(--fb-bad-bg); }
+.opt.right::after, .topt.right::after { content: " ✓"; color: var(--fb-good); font-weight: 800; }
+.opt.wrong::after, .topt.wrong::after { content: " ✗"; color: var(--fb-bad); font-weight: 800; }
+.tpart.ok { border-left: 6px solid var(--fb-good); padding-left: 0.9rem; }
+.tpart.no { border-left: 6px solid var(--fb-bad); padding-left: 0.9rem; }
+.tpart.ok .tin input { border: 2px solid var(--fb-good); background: var(--fb-good-bg); }
+.tpart.no .tin input { border: 2px solid var(--fb-bad); background: var(--fb-bad-bg); }
+.result.ok { color: var(--fb-good); font-weight: 800; }
+.result.no { color: var(--fb-bad); font-weight: 800; }
+.tfb .result { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; }
+.tfb .result.ok { background: var(--fb-good-bg); }
+.tfb .result.no { background: var(--fb-bad-bg); }

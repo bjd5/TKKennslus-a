@@ -244,8 +244,9 @@ def main():
             content=fix_links(content),
             pager=pager_html(idx),
             pageclass="page wide" if wide else "page",
-            scripts="\n".join(f'<script src="{s}"></script>' for s in scripts),
+            scripts="\n".join(f'<script src="{s}?v=2"></script>' for s in scripts),
         )
+        page = page.replace('href="css/style.css"', 'href="css/style.css?v=2"')
         (ROOT / f"{name}.html").write_text(page, encoding="utf-8")
         print("skrifaði", f"{name}.html")
     for old, new in REDIRECTS.items():
