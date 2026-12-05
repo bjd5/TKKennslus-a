@@ -18,86 +18,75 @@
 
 <main>
 <section class="intro">
-  <h1>Kennsluvefir fyrir áfangana</h1>
-  <p class="lede">Hver mappa er kennsluvefur fyrir einn áfanga, með efninu, gömlum prófum með lausnum, æfingum og flashcards. Opnaðu möppu til að byrja.</p>
+  <p class="eyebrow" id="count">Kennsluvefir</p>
+  <h1>Veldu áfanga.</h1>
 </section>
-
-<div class="bar">
-  <span class="count" id="count" aria-live="polite"></span>
-  <input class="search" id="search" type="search" placeholder="Leita að áfanga…" aria-label="Leita að áfanga" hidden>
-</div>
 
 <!--
   Nýr kennsluvefur: búðu til möppu með heiti áfangans án íslenskra stafa (t.d. sta203g/) sem inniheldur index.html,
-  og afritaðu eitt <li> hér að neðan. Litinn á möppunni má breyta með style="--f: #b0521d".
+  og afritaðu eitt <li> hér að neðan. Litinn má breyta með style="--f: #b0521d". num er talan úr áfangaheitinu.
 -->
+<div class="stage" id="stage" role="region" aria-roledescription="hringekja" aria-label="Áfangar" tabindex="-1">
 <ul class="folders">
   <li>
     <a class="folder" href="idn303g/">
-      <span class="sheet" aria-hidden="true"></span>
+      <span class="num" aria-hidden="true">303</span>
       <span class="tab">IÐN303G</span>
-      <span class="front">
-        <span class="name">Tæknileg kerfi</span>
-        <span class="desc">Ferðalag að lokaprófinu í átta köflum: líkanagerð, Laplace, tíma- og tíðnisvörun, nemar, hreyflar, sjálfvirk stýrikerfi og PID-stýringar.</span>
-        <span class="meta"><span>Kaflapróf</span><span>Lokapróf 2024-2025</span><span>Æfingar</span><span>Flashcards</span><span>Reiknivélar</span><span>Formúlublað</span></span>
-      </span>
+      <span class="name">Tæknileg kerfi</span>
+      <span class="info"><span class="desc">Ferðalag að lokaprófinu í átta köflum: líkanagerð, Laplace, tíma- og tíðnisvörun, nemar, hreyflar, sjálfvirk stýrikerfi og PID-stýringar.</span><span class="meta"><span>Kaflapróf</span><span>Lokapróf 2024-2025</span><span>Æfingar</span><span>Flashcards</span><span>Reiknivélar</span><span>Formúlublað</span></span></span>
     </a>
   </li>
   <li>
     <a class="folder" href="idn301g/" style="--f: #0f6e78">
-      <span class="sheet" aria-hidden="true"></span>
+      <span class="num" aria-hidden="true">301</span>
       <span class="tab">IÐN301G</span>
-      <span class="front">
-        <span class="name">Greining ferla og kerfa</span>
-        <span class="desc">Ferðalag að lokaprófinu í níu köflum: ferlaskráning, BPMN, ferlauppgötvun, eigindleg og megindleg greining, endurhönnun, ferlahugbúnaður, kerfishugsun og stjórnun ferla.</span>
-        <span class="meta"><span>Kaflapróf</span><span>Lokapróf</span><span>Æfingar</span><span>Flashcards</span><span>Orðasafn</span><span>Reiknivélar</span></span>
-      </span>
+      <span class="name">Greining ferla og kerfa</span>
+      <span class="info"><span class="desc">Ferðalag að lokaprófinu í níu köflum: ferlaskráning, BPMN, ferlauppgötvun, eigindleg og megindleg greining, endurhönnun, ferlahugbúnaður, kerfishugsun og stjórnun ferla.</span><span class="meta"><span>Kaflapróf</span><span>Lokapróf</span><span>Æfingar</span><span>Flashcards</span><span>Orðasafn</span><span>Reiknivélar</span></span></span>
     </a>
   </li>
   <li>
     <a class="folder" href="edl102g/" style="--f: #c2461f">
-      <span class="sheet" aria-hidden="true"></span>
+      <span class="num" aria-hidden="true">102</span>
       <span class="tab">EÐL102G</span>
-      <span class="front">
-        <span class="name">Eðlisfræði 1V</span>
-        <span class="desc">Leiðin að lokaprófinu í sextán köflum: í hverjum kafla æfingadæmi, svo jöfnurnar og loks kaflapróf. Aflfræði, snúningur, stöðufræði, þyngdarfræði, straumfræði, sveiflur, bylgjur og hljóð.</span>
-        <span class="meta"><span>Æfingadæmi</span><span>Jöfnuþjálfun</span><span>Kaflapróf</span><span>Lokapróf</span><span>Formúlublað</span></span>
-      </span>
+      <span class="name">Eðlisfræði 1V</span>
+      <span class="info"><span class="desc">Leiðin að lokaprófinu í sextán köflum: í hverjum kafla æfingadæmi, svo jöfnurnar og loks kaflapróf. Aflfræði, snúningur, stöðufræði, þyngdarfræði, straumfræði, sveiflur, bylgjur og hljóð.</span><span class="meta"><span>Æfingadæmi</span><span>Jöfnuþjálfun</span><span>Kaflapróf</span><span>Lokapróf</span><span>Formúlublað</span></span></span>
     </a>
   </li>
   <li>
     <a class="folder" href="tol101g/" style="--f: #a8461a">
-      <span class="sheet" aria-hidden="true"></span>
+      <span class="num" aria-hidden="true">101</span>
       <span class="tab">TÖL101G</span>
-      <span class="front">
-        <span class="name">Tölvunarfræði 1</span>
-        <span class="desc">Java frá Hello World að erfðum og undantekningum í tólf köflum: í hverjum kafla „hvað prentar forritið?“, kóðaverkstæði og kaflapróf. Tölur, skilyrði, strengir, lykkjur, aðferðir, fylki, klasar, UML, erfðir, viðmót og undantekningar.</span>
-        <span class="meta"><span>Kóðadæmi</span><span>Kóðaverkstæði</span><span>Kaflapróf</span><span>Lokapróf</span><span>Kóðaskrif</span><span>Minnisblað</span></span>
-      </span>
+      <span class="name">Tölvunarfræði 1</span>
+      <span class="info"><span class="desc">Java frá Hello World að erfðum og undantekningum í tólf köflum: í hverjum kafla „hvað prentar forritið?“, kóðaverkstæði og kaflapróf. Tölur, skilyrði, strengir, lykkjur, aðferðir, fylki, klasar, UML, erfðir, viðmót og undantekningar.</span><span class="meta"><span>Kóðadæmi</span><span>Kóðaverkstæði</span><span>Kaflapróf</span><span>Lokapróf</span><span>Kóðaskrif</span><span>Minnisblað</span></span></span>
     </a>
   </li>
   <li>
     <a class="folder" href="lyd105f/" style="--f: #a5521c">
-      <span class="sheet" aria-hidden="true"></span>
+      <span class="num" aria-hidden="true">105</span>
       <span class="tab">LÝÐ105F</span>
-      <span class="front">
-        <span class="name">Líftölfræði I</span>
-        <span class="desc">Ferðalag að lokaprófinu í ellefu köflum, frá breytum og öryggisbilum að t-prófum, ANOVA, aðhvarfi og lifunargreiningu. Í hverjum kafla er lesefni, æfingar, raunverulegt R-úttak úr gögnum áfangans og kaflapróf.</span>
-        <span class="meta"><span>R-úttak</span><span>Kaflapróf</span><span>Lokapróf</span><span>Prófhermir</span><span>Dreifingaborð</span><span>Formúlublað</span></span>
-      </span>
+      <span class="name">Líftölfræði I</span>
+      <span class="info"><span class="desc">Ferðalag að lokaprófinu í ellefu köflum, frá breytum og öryggisbilum að t-prófum, ANOVA, aðhvarfi og lifunargreiningu. Í hverjum kafla er lesefni, æfingar, raunverulegt R-úttak úr gögnum áfangans og kaflapróf.</span><span class="meta"><span>R-úttak</span><span>Kaflapróf</span><span>Lokapróf</span><span>Prófhermir</span><span>Dreifingaborð</span><span>Formúlublað</span></span></span>
     </a>
   </li>
-  <li class="soon" aria-hidden="true">
-    <div class="folder empty">
-      <span class="tab">Væntanlegt</span>
-      <span class="front"><span class="name">Fleiri áfangar bætast við</span></span>
-    </div>
-  </li>
 </ul>
-<p class="nohits" id="nohits" hidden>Enginn áfangi passar við leitina.</p>
+</div>
+
+<div class="caption" id="caption" aria-live="polite">
+  <h2 class="cap-name" id="cap-name"></h2>
+  <p class="cap-code" id="cap-code"></p>
+  <p class="cap-desc" id="cap-desc"></p>
+  <div class="cap-meta" id="cap-meta"></div>
+  <a class="cta" id="cta" href="#">Opna áfanga<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5"/></svg></a>
+</div>
+
+<div class="dock" id="dock" hidden>
+  <button type="button" class="nav" id="prev" aria-label="Fyrri áfangi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+  <div class="dots" id="dots" role="tablist" aria-label="Áfangar"></div>
+  <button type="button" class="nav" id="next" aria-label="Næsti áfangi"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+</div>
 </main>
 
-<footer>Efnið er unnið upp úr glærum, sýnidæmum og gömlum prófum hvers áfanga.</footer>
+<footer>Efnið er unnið upp úr glærum, sýnidæmum og gömlum prófum hvers áfanga. Fleiri áfangar bætast við.</footer>
 </div>
 <script src="assets/forsida.js"></script>
 </body>
