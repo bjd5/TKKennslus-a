@@ -38,11 +38,11 @@
 
   /* ---------- Reglur ---------- */
   function passed(n) { var c = S.ch[String(n)]; return !!(c && c.best !== null && c.best >= PASS); }
-  function unlocked(n) { return S.unlockAll || n === 1 || passed(n - 1); }
-  function testReady(n) { var c = ch(n); return S.unlockAll || (c.read && c.practice >= GOAL && c.widget); }
+  function unlocked(n) { return true; }
+  function testReady(n) { return true; }
   function allPassed() { for (var i = 0; i < CH.length; i++) if (!passed(CH[i].n)) return false; return CH.length > 0; }
-  function finalOpen() { return S.unlockAll || allPassed(); }
-  function archiveOpen() { return S.unlockAll || !!S.final.passed; }
+  function finalOpen() { return true; }
+  function archiveOpen() { return true; }
   function gateOpen(g) {
     if (g === "final") return finalOpen();
     if (g === "archive") return archiveOpen();
@@ -295,7 +295,7 @@
       mode = "intro";
       var c = ch(n), ready = testReady(n);
       var reqs = [["Lesa kaflann", c.read], ["Æfingar: " + Math.min(c.practice, GOAL) + " af " + GOAL + " réttum", c.practice >= GOAL], ["Gagnvirki hlutinn", c.widget]];
-      root.innerHTML = '<div class="t-intro"><div class="grid2"><div class="key"><p><b>' + TEST_N + " spurningar</b> úr kaflanum: reiknidæmi með nýjum tölum og skilningsspurningar. Engin svör sjást fyrr en þú skilar.</p><p>Einkunn er hlutfall réttra svara × 10. <b>Þú þarft " + fmt(PASS) + "</b> til að " + (n < CH.length ? "opna kafla " + (n + 1) : "opna lokaprófið") + ".</p></div>" +
+      root.innerHTML = '<div class="t-intro"><div class="grid2"><div class="key"><p><b>' + TEST_N + " spurningar</b> úr kaflanum: reiknidæmi með nýjum tölum og skilningsspurningar. Engin svör sjást fyrr en þú skilar.</p><p>Einkunn er hlutfall réttra svara × 10. Einkunn <b>" + fmt(PASS) + "</b> eða hærri telst staðið.</p></div>" +
         '<div class="key"><p><b>Besta einkunn:</b> ' + (c.best === null ? "–" : fmt(c.best) + " " + starStr(stars(c.best))) + "</p><p><b>Tilraunir:</b> " + c.attempts + '</p><p style="color:var(--muted);font-size:0.9rem">★ 6+ · ★★ 8+ · ★★★ 9,5+. Þú mátt taka prófið eins oft og þú vilt; besta einkunnin gildir.</p></div></div>' +
         (ready ? "" : '<div class="note warn"><p><b class="t">Kaflaprófið opnast þegar þú hefur lokið:</b></p><ul class="checklist">' + reqs.map(function (r) { return '<li class="' + (r[1] ? "done" : "") + '">' + (r[1] ? "✓ " : "○ ") + r[0] + "</li>"; }).join("") + "</ul></div>") +
         '<p><button type="button" class="btn" data-start' + (ready ? "" : " disabled") + ">" + (c.attempts ? "Taka nýtt kaflapróf" : "Byrja kaflapróf") + "</button></p></div>";
@@ -334,7 +334,7 @@
       var nextHref = n < CH.length ? "kafli-" + (n + 1) + ".html" : "lokaprof-aefing.html";
       var nextLabel = n < CH.length ? "Áfram í kafla " + (n + 1) + " →" : "Áfram í lokaprófið →";
       var banner = el('<div class="t-result ' + (ok ? "pass" : "fail") + '"><div class="t-grade">' + fmt(grade) + '</div><div><p class="t-msg"><b>' + (ok ? "Þú náðir! " : "Ekki alveg. ") + "</b>" + right + " af " + total + " rétt" + (ok ? " · " + starStr(stars(grade)) : "") + "</p><p>" +
-        (ok ? (wasPassed ? "Besta einkunnin þín er " + fmt(c.best) + "." : "Næsti áfangi er opinn.") : "Þú þarft " + fmt(PASS) + ". Farðu yfir lausnirnar hér að neðan, æfðu þig aðeins meira og reyndu aftur.") +
+        (ok ? (wasPassed ? "Besta einkunnin þín er " + fmt(c.best) + "." : "Næsti kafli er alltaf opinn.") : "Þú þarft " + fmt(PASS) + ". Farðu yfir lausnirnar hér að neðan, æfðu þig aðeins meira og reyndu aftur.") +
         '</p><p class="t-btns">' + (ok ? '<a class="btn" href="' + nextHref + '">' + nextLabel + "</a> " : "") + '<button type="button" class="btn ghost" data-retry>Nýtt kaflapróf</button> <button type="button" class="btn ghost" data-practice>Æfa meira</button></p></div></div>');
       root.insertBefore(banner, root.firstChild);
       var sub = root.querySelector(".t-submit"); if (sub) sub.remove();
@@ -367,7 +367,7 @@
         lesa: c.read ? "✓" : "",
         aefa: c.practice >= GOAL ? "✓" : Math.min(c.practice, GOAL) + "/" + GOAL,
         gagnvirkt: c.widget ? "✓" : "",
-        prof: passed(n) ? starStr(stars(c.best)) : testReady(n) ? "opið" : "🔒",
+        prof: passed(n) ? starStr(stars(c.best)) : "opið",
       };
       btns.forEach(function (b) {
         var k = b.getAttribute("data-step");
@@ -569,16 +569,11 @@
     function draw() {
       root.innerHTML = '<p>Framvindan er geymd í þessum vafra (localStorage). Hún fylgir ekki á milli tækja.</p><p class="row" style="gap:0.6rem">' +
         '<button type="button" class="btn ghost" data-reset>Byrja upp á nýtt</button>' +
-        '<button type="button" class="btn ghost" data-unlock>' + (S.unlockAll ? "Læsa aftur (venjulegur hamur)" : "Opna allt (yfirferðarhamur)") + "</button></p>" +
-        (S.unlockAll ? '<p class="note warn">Yfirferðarhamur er á: allir kaflar og próf eru opin, en framvindan telst ekki.</p>' : "");
+        "</p>";
       root.querySelector("[data-reset]").addEventListener("click", function () {
         if (!confirm("Eyða allri framvindu (kaflar, einkunnir og XP)? Þetta er ekki hægt að afturkalla.")) return;
         try { localStorage.removeItem(KEY); } catch (e) {}
         S = load(); refreshAll(); draw();
-      });
-      root.querySelector("[data-unlock]").addEventListener("click", function () {
-        if (!S.unlockAll && !confirm("Opna alla kafla og prófin án þess að klára þau? Hentar til að skoða efnið, en þá er leikurinn ekki lengur leikur.")) return;
-        S.unlockAll = !S.unlockAll; save(); refreshAll(); draw();
       });
     }
     draw();
