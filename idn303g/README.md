@@ -17,7 +17,7 @@ Vefurinn er námsferli í átta köflum. Hver kafli (`kafli-N.html`) hefur fjög
 | 7 P, PI, PD og PID | `styringar.html` | `styringar` |
 | 8 Vinnuferli og hönnun | `honnun.html` | `vinnuferli` |
 
-Alltaf opið: `aefingar.html` (frjálsar æfingar), `spjold.html` (flashcards), `reiknivelar.html` og `formulublad.html` (tvær A4-síður). Gömlu slóðirnar (`likanagerd.html` o.s.frv.) vísa áfram á kaflana.
+Alltaf opið: `aefingar.html` (frjálsar æfingar), `spjold.html` (flashcards), `reiknivelar.html`, `formulublad.html` (tvær A4-síður) og `skref.html` (Skref fyrir skref: æfingar raðaðar eftir spurningum 1-6 á prófinu, með stuttri kennslu, vísbendingum, lausnum skref fyrir skref og gröfum). Gömlu slóðirnar (`likanagerd.html` o.s.frv.) vísa áfram á kaflana.
 
 ## Uppbygging
 
@@ -29,6 +29,7 @@ Alltaf opið: `aefingar.html` (frjálsar æfingar), `spjold.html` (flashcards), 
 - `js/examgen.js` býr til lokapróf ferðalagsins.
 - `js/widgets-a.js` (kaflar 1, 2, 4, 5) og `js/widgets-b.js` (kaflar 3, 6, 7, 8) eru gagnvirku hlutarnir. Þeir skrá sig með `TK.widget("kafli-N", function (root, api) {...})` og kalla á `api.done()` þegar verkefninu er lokið.
 - `js/ctrl.js` er reiknisafn fyrir yfirfærsluföll (Bode-rit, stöðugleikamörk, þrepasvörun); `js/cards.js` og `js/calc.js` eru flashcards og reiknivélar.
+- `skref.html` er sjálfstæð síða með eigin útliti og allri virkni í einni skrá. `build.py` setur hana í valmyndina (`STANDALONE`) en skrifar hana ekki, svo henni er breytt beint.
 - `vendor/katex/` er KaTeX og leturgerðirnar eru í `../assets/fonts/`, svo ekkert er sótt af netinu.
 
 Eftir breytingar í `src/` eða `tools/build.py`:
