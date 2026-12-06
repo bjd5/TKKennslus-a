@@ -47,7 +47,11 @@ PAGES += [
     ("spjold", "Flashcards", "Verkfæri", "Flashcards", None),
     ("reiknivelar", "Reiknivélar", "Verkfæri", "Reiknivélar", None),
     ("formulublad", "Formúlublað", "Verkfæri", "Formúlublað", None),
+    ("skref", "Skref fyrir skref", "Verkfæri", "Skref fyrir skref", None),
 ]
+
+# Sjálfstæðar síður: eru í valmyndinni en build.py skrifar þær ekki (eigið útlit, skrifaðar beint í möppuna)
+STANDALONE = {"skref"}
 
 # Röð skrifta: grunnsöfn fyrst, svo ferðalagsvélin, svo síðusértækar skriftur
 SCRIPT_ORDER = ["js/ctrl.js", "js/bank.js", "js/examgen.js", "js/chapters.js", "js/journey.js"]
@@ -224,6 +228,8 @@ def main():
     write_chapters_js()
     chap = {f"kafli-{c[0]}": c for c in CHAPTERS}
     for idx, (name, label, grp, title, gate) in enumerate(PAGES):
+        if name in STANDALONE:
+            continue
         if name in chap:
             content, scripts = chapter_html(*chap[name])
             scripts += ["js/ctrl.js", "js/bank.js"]
