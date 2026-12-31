@@ -10,6 +10,7 @@ Kennsluvefir á íslensku fyrir áfangana í skólanum. Forsíðan (`index.html`
 | [`idn301g/`](idn301g/) | IÐN301G Greining ferla og kerfa, ferðalag að lokaprófinu (allur áfanginn) |
 | [`idn303g/`](idn303g/) | IÐN303G Tæknileg kerfi, undirbúningur fyrir lokapróf (allur áfanginn) |
 | [`idn303g-skref/`](idn303g-skref/) | IÐN303G Tæknileg kerfi skref fyrir skref 🍼: lokaprófið frá grunni, æfingar eftir spurningum 1-6 með kennslu, vísbendingum og lausnum (ein sjálfstæð síða) |
+| [`idn303g-reikna/`](idn303g-reikna/) | IÐN303G Tæknileg kerfi: reiknað skref fyrir skref ✍️: líkanagerð, Laplace og útreikningar frá grunni með leiddum dæmum, hreyfanlegum líkönum og öllum gömlu prófunum |
 | [`lyd105f/`](lyd105f/) | LÝÐ105F Líftölfræði I, ferðalag að lokaprófinu: R-úttak, kaflapróf og prófhermir í 11 köflum |
 | [`tol101g/`](tol101g/) | TÖL101G Tölvunarfræði 1 (Java), ferðalag að lokaprófinu: kóðadæmi, kóðaverkstæði og kaflapróf í 12 köflum |
 
